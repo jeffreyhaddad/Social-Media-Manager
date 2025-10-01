@@ -65,7 +65,7 @@ SocialNetwork::SocialNetwork(vector<Edge> &edge_list, vector<Node> &nodes_list)
 
 int SocialNetwork::isnodefound(const Node &node) const
 {
-    for (int i = 0; i < nodesList.size(); i++)
+    for (size_t i = 0; i < nodesList.size(); i++)
     {
         if (nodesList[i] == node)
         {
@@ -99,7 +99,7 @@ void SocialNetwork::unfriend(const string &personA, const string &personB)
 {
     Node node1(personA);
     Node node2(personB);
-    for (int i = 0; i < edgeList.size(); i++)
+    for (size_t i = 0; i < edgeList.size(); i++)
     {
         if ((edgeList[i].getNode1() == node1 && edgeList[i].getNode2() == node2) ||
             (edgeList[i].getNode1() == node2 && edgeList[i].getNode2() == node1))
@@ -135,7 +135,7 @@ bool SocialNetwork::areFriends(const string &personA, const string &personB) con
 {
     Node node1(personA);
     Node node2(personB);
-    for (int i = 0; i < edgeList.size(); i++)
+    for (size_t i = 0; i < edgeList.size(); i++)
     {
         if ((edgeList[i].getNode1() == node1 && edgeList[i].getNode2() == node2) ||
             (edgeList[i].getNode1() == node2 && edgeList[i].getNode2() == node1))
@@ -149,7 +149,7 @@ bool SocialNetwork::areFriends(const string &personA, const string &personB) con
 vector<SocialNetwork::Node> SocialNetwork::getNeighbors(const Node &node1) const
 {
     vector<SocialNetwork::Node> allfriends;
-    for (int i = 0; i < edgeList.size(); i++)
+    for (size_t i = 0; i < edgeList.size(); i++)
     {
         if (edgeList[i].getNode1() == node1 || edgeList[i].getNode2() == node1)
         {
@@ -195,7 +195,7 @@ vector<SocialNetwork::Node> SocialNetwork::shortestPath(const string &begin, con
         }
 
         vector<Node> neighbors = getNeighbors(nodesList[current]);
-        for (int i = 0; i < neighbors.size(); ++i)
+        for (size_t i = 0; i < neighbors.size(); ++i)
         {
             const Node &neighbor = neighbors[i];
             int neighborIdx = isnodefound(neighbor);
@@ -227,7 +227,7 @@ vector<SocialNetwork::Node> SocialNetwork::shortestPathAvoidingNodes(const strin
     Node start(begin);
     Node end(finish);
     vector<Node> blacklist(blacklister.size());
-    for (int i = 0; i < blacklister.size(); i++)
+    for (size_t i = 0; i < blacklister.size(); i++)
     {
         blacklist[i].setName(blacklister[i]);
     }
@@ -237,7 +237,7 @@ vector<SocialNetwork::Node> SocialNetwork::shortestPathAvoidingNodes(const strin
         return vector<Node>();
     }
 
-    for (int i = 0; i < blacklist.size(); ++i)
+    for (size_t i = 0; i < blacklist.size(); ++i)
     {
         const Node &node = blacklist[i];
         if (node == start || node == end)
@@ -254,7 +254,7 @@ vector<SocialNetwork::Node> SocialNetwork::shortestPathAvoidingNodes(const strin
     vector<bool> visited(nodesList.size(), false);
     vector<int> parent(nodesList.size(), -1);
 
-    for (int i = 0; i < blacklist.size(); ++i)
+    for (size_t i = 0; i < blacklist.size(); ++i)
     {
         const Node &node = blacklist[i];
         int nodeIdx = isnodefound(node);
@@ -281,7 +281,7 @@ vector<SocialNetwork::Node> SocialNetwork::shortestPathAvoidingNodes(const strin
         }
 
         vector<Node> neighbors = getNeighbors(nodesList[current]);
-        for (int i = 0; i < neighbors.size(); ++i)
+        for (size_t i = 0; i < neighbors.size(); ++i)
         {
             const Node &neighbor = neighbors[i];
             int neighborIdx = isnodefound(neighbor);
@@ -319,10 +319,10 @@ int SocialNetwork::nbOfCommonFriends(const Node &node1, const Node &node2) const
     vector<Node> friends2 = getNeighbors(node2);
 
     int count = 0;
-    for (int i = 0; i < friends1.size(); ++i)
+    for (size_t i = 0; i < friends1.size(); ++i)
     {
         const Node &friend1 = friends1[i];
-        for (int j = 0; j < friends2.size(); ++j)
+        for (size_t j = 0; j < friends2.size(); ++j)
         {
             const Node &friend2 = friends2[j];
             if (friend1 == friend2)
@@ -348,7 +348,7 @@ vector<SocialNetwork::Node> SocialNetwork::topKPeople(const string &person, int 
 
     vector<pair<Node, int>> potentialFriends;
 
-    for (int i = 0; i < nodesList.size(); i++)
+    for (size_t i = 0; i < nodesList.size(); i++)
     {
         const Node &currentNode = nodesList[i];
 
@@ -387,7 +387,7 @@ vector<SocialNetwork::Node> SocialNetwork::topKPeople(const string &person, int 
 void SocialNetwork::displayTopKPeople(const string &person, int k)
 {
     vector<Node> n = topKPeople(person, k);
-    for (int i = 0; i < n.size(); i++)
+    for (size_t i = 0; i < n.size(); i++)
     {
         cout << n[i].getName() << " ";
     }
@@ -396,7 +396,7 @@ void SocialNetwork::displayTopKPeople(const string &person, int k)
 void SocialNetwork::displayShortestPath(const string &begin, const string &finish)
 {
     vector<Node> n = shortestPath(begin, finish);
-    for (int i = 0; i < n.size(); i++)
+    for (size_t i = 0; i < n.size(); i++)
     {
         cout << n[i].getName() << " ";
     }
@@ -405,7 +405,7 @@ void SocialNetwork::displayShortestPath(const string &begin, const string &finis
 void SocialNetwork::displayShortestPathAvoidingNodes(const string &begin, const string &finish, const vector<string> &blacklister)
 {
     vector<Node> n = shortestPathAvoidingNodes(begin, finish, blacklister);
-    for (int i = 0; i < n.size(); i++)
+    for (size_t i = 0; i < n.size(); i++)
     {
         cout << n[i].getName() << " ";
     }
@@ -413,7 +413,7 @@ void SocialNetwork::displayShortestPathAvoidingNodes(const string &begin, const 
 
 void SocialNetwork::displaySocialNetWork()
 {
-    for (int i = 0; i < nodesList.size(); i++)
+    for (size_t i = 0; i < nodesList.size(); i++)
     {
         cout << nodesList[i].getName() << ":";
         for (const Edge &edge : edgeList)
