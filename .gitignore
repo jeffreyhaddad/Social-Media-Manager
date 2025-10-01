@@ -1,0 +1,20 @@
+# Compiled executables
+social_network
+a.out
+*.exe
+
+# Object files
+*.o
+*.obj
+
+# IDE settings
+.vscode/
+settings.json
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Test data files
+Edge*.txt
